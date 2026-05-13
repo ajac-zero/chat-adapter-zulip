@@ -1,0 +1,65 @@
+{
+  "name": "@ajac-zero/chat-adapter-zulip",
+  "version": "0.1.0",
+  "description": "Community Zulip adapter for the Chat SDK (https://chat-sdk.dev)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "pnpm build && pnpm test && pnpm typecheck"
+  },
+  "dependencies": {
+    "@chat-adapter/shared": "^4.28.1",
+    "chat": "^4.28.1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.3.2",
+    "tsup": "^8.5.1",
+    "typescript": "^5.7.2",
+    "vitest": "^4.0.18"
+  },
+  "peerDependencies": {
+    "chat": "^4.28.1"
+  },
+  "author": "Anibal Angulo <https://github.com/ajac-zero>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ajac-zero/chat-adapter-zulip.git"
+  },
+  "homepage": "https://github.com/ajac-zero/chat-adapter-zulip#readme",
+  "bugs": {
+    "url": "https://github.com/ajac-zero/chat-adapter-zulip/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "chat",
+    "chat-sdk",
+    "zulip",
+    "bot",
+    "adapter"
+  ],
+  "license": "MIT"
+}
